@@ -24,16 +24,16 @@ No ROS installation, no GUI, no network. Python 3.12+.
 
 ## Status
 
-Early build. The repository currently contains the specification and the build plan; there is no
-installable package yet.
+Early build. The installable package and CLI scaffold are in place; validation commands remain under
+construction. The repository includes:
 
 - `PRD.md` — the product requirements document (source of truth)
 - `BUILD_PLAN.md` — the executable order of work, one task at a time
 - `.task-progress.json` — the machine-readable task tracker
 
-The first task is **M1-T1** (package scaffold, Typer CLI, exit-code map).
+Build progress is tracked in `.task-progress.json` and ordered by `BUILD_PLAN.md`.
 
-## Usage (target shape, not yet implemented)
+## Usage (target CLI surface; validation features are under construction)
 
 ```bash
 urdfguard check robot.urdf.xacro --package-path my_robot=~/ws/src/my_robot
