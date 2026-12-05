@@ -14,10 +14,10 @@
         {
           "id": "M1-T1",
           "desc": "Scaffold the package: `pyproject.toml` with the runtime deps and `[xacro]`/`[dev]` extras (dev = pytest, ruff, mypy, build), Typer CLI (`check`, `fix`, `rules`, `compat`), the exit-code map (0 pass / 1 warning / 2 error / 3 input / 4 fix refused) and a smoke test that `--help` exits 0",
-          "status": "pending",
+          "status": "done",
           "human_gated": false,
           "depends_on": [],
-          "commit": null,
+          "commit": "fd56110",
           "est": "0.5 d"
         },
         {
