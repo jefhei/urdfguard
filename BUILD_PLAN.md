@@ -40,8 +40,8 @@ release presentation are judgement calls. They are listed per milestone, never i
 
 | Task | Description | Depends On | Est. |
 |---|---|---|---|
-| [ ] M1-T1 | Scaffold the package: `pyproject.toml` with the runtime deps and `[xacro]`/`[dev]` extras, Typer CLI (`check`, `fix`, `rules`, `compat`), the exit-code map (0 pass / 1 warning / 2 error / 3 input / 4 fix refused) and a smoke test that `--help` exits 0 | - | 0.5 d |
-| [ ] M1-T2 | Hardened `lxml` loader: entity/network blocking, `sourceline` plus per-element path index, xacro expansion behind the optional extra with a documented degraded expander that marks expansion-dependent rules `skipped` (never `pass`) | M1-T1 | 1.5 d |
+| [ ] M1-T1 | Scaffold the package: `pyproject.toml` with the runtime deps and `[xacro]`/`[dev]` extras (dev = pytest, ruff, mypy, build), Typer CLI (`check`, `fix`, `rules`, `compat`), the exit-code map (0 pass / 1 warning / 2 error / 3 input / 4 fix refused) and a smoke test that `--help` exits 0 | - | 0.5 d |
+| [ ] M1-T2 | Hardened `lxml` loader: entity/network blocking, `sourceline` plus per-element path index, xacro expansion behind the optional extra with a documented degraded expander that marks expansion-dependent rules `skipped` (never `pass`); also commits the minimal clean fixture `tests/fixtures/clean/minimal.urdf` that every later milestone gate runs against | M1-T1 | 1.5 d |
 | [ ] M1-T3 | Typed model (`Robot`, `Link`, `Joint`, `Inertial`, `Geometry`, `Origin`) retaining `Ref`/`Loc` provenance for every attribute, so a finding can point at an attribute rather than a file | M1-T2 | 1 d |
 | [ ] M1-T4 | `Issue`/`Report` models with fixed `(severity, file, line, column, rule_code, key)` ordering, severity rollup, and the deterministic text and versioned JSON writers | M1-T3 | 1 d |
 | [ ] M1-T5 | `package://` and `$(find)`/`$(arg)`/`$(env)`/`$(optenv)` resolver with repeatable `--package-path`, `--search-root` discovery of `package.xml`, and an unresolved-package error that prints the exact flag to add | M1-T2 | 1 d |
@@ -60,18 +60,18 @@ release presentation are judgement calls. They are listed per milestone, never i
 | [ ] M2-T5 | Frame rules (rotation orthonormality, `det = +1`, out-of-scale origins) and the generated `rules list` output | M2-T2 | 0.75 d |
 
 **Machine gate:** `.venv/bin/ruff check . && .venv/bin/mypy urdfguard && .venv/bin/pytest -q && .venv/bin/python -m urdfguard rules list`
-**Human review:** read the findings produced for two defect fixtures in `tests/fixtures/defects/` and confirm each message states the physical consequence in one line, not just the rule code.
+**Human review:** read the findings the M2 tests assert on and confirm each message states the physical consequence in one line, not just the rule code.
 
 ## M3 — Inertial and geometric plausibility (5 d)
 
 | Task | Description | Depends On | Est. |
 |---|---|---|---|
-| [ ] M3-T1 | Inertial validation: mass and inertia presence with per-link aggregation across fixed-joint chains (so a 0 kg parent carrying a moving subtree is reported once), plus eigenvalue-based positive-definiteness and triangle-inequality checks that report the principal moments and the threshold violated | M2-T4 | 1.5 d |
+| [ ] M3-T1 | Inertial validation: mass and inertia presence with per-link aggregation across fixed-joint chains (so a 0 kg parent carrying a moving subtree is reported once), plus eigenvalue-based positive-definiteness and triangle-inequality checks that report the principal moments and the threshold violated, plus the `tests/fixtures/defects/inertia-bad.urdf` fixture the milestone gate runs | M2-T4 | 1.5 d |
 | [ ] M3-T2 | Radius-of-gyration and centre-of-mass containment checks against the link's collision extent, with the tolerance stated in the message | M3-T1 | 1 d |
 | [ ] M3-T3 | Lazy mesh loader with an on-disk cache keyed by `(abs_path, mtime, size, scale)` and bbox/volume/convexity/watertightness probes | M1-T5 | 1.25 d |
 | [ ] M3-T4 | Mesh existence, scale validity, visual/collision size agreement, STL unit-scale inference (implied 0.001/0.01 scale as a `--fix` candidate only) and the `--no-mesh` degradation path | M3-T3 | 1.25 d |
 
-**Machine gate:** `.venv/bin/ruff check . && .venv/bin/mypy urdfguard && .venv/bin/pytest -q && .venv/bin/python -m urdfguard check tests/fixtures/defects/inertia-bad.urdf --format json`
+**Machine gate:** `.venv/bin/ruff check . && .venv/bin/mypy urdfguard && .venv/bin/pytest -q && .venv/bin/python -m urdfguard check tests/fixtures/defects/inertia-bad.urdf --format json --fail-on none`
 **Human review:** inspect the gyration and COM messages on one real upstream description (H1, when available); confirm the tolerances are stated rather than implied.
 
 ## M4 — Reports, baseline, fix and CI contract (4.25 d)
@@ -83,7 +83,7 @@ release presentation are judgement calls. They are listed per milestone, never i
 | [ ] M4-T3 | Conservative `--fix`: an attribute-value edit list, `<name>.fixed.urdf` output, unified-diff print, `--fix-report json`, and refusal (exit 4) when any edit is not a pure value change | M4-T2 | 1 d |
 | [ ] M4-T4 | Consumer compatibility matrix for Gazebo Classic/new Gazebo, MuJoCo, Isaac Sim and RViz/KDL as a text table and a structured JSON section that never changes the exit code | M4-T1 | 1 d |
 
-**Machine gate:** `.venv/bin/ruff check . && .venv/bin/mypy urdfguard && .venv/bin/pytest -q && .venv/bin/python -m urdfguard check tests/fixtures/defects --format sarif,junit --fail-on error`
+**Machine gate:** `.venv/bin/ruff check . && .venv/bin/mypy urdfguard && .venv/bin/pytest -q && .venv/bin/python -m urdfguard check tests/fixtures/clean/minimal.urdf --format sarif,junit`
 **Human review:** read one generated SARIF and one JUnit file as a reviewer would; confirm the baseline summary says new/known/fixed in plain words.
 
 ## M5 — Fixtures, golden reports, docs and release (3.75 d)

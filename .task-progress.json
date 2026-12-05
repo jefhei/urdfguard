@@ -13,7 +13,7 @@
       "tasks": [
         {
           "id": "M1-T1",
-          "desc": "Scaffold the package: `pyproject.toml` with the runtime deps and `[xacro]`/`[dev]` extras, Typer CLI (`check`, `fix`, `rules`, `compat`), the exit-code map (0 pass / 1 warning / 2 error / 3 input / 4 fix refused) and a smoke test that `--help` exits 0",
+          "desc": "Scaffold the package: `pyproject.toml` with the runtime deps and `[xacro]`/`[dev]` extras (dev = pytest, ruff, mypy, build), Typer CLI (`check`, `fix`, `rules`, `compat`), the exit-code map (0 pass / 1 warning / 2 error / 3 input / 4 fix refused) and a smoke test that `--help` exits 0",
           "status": "pending",
           "human_gated": false,
           "depends_on": [],
@@ -22,7 +22,7 @@
         },
         {
           "id": "M1-T2",
-          "desc": "Hardened `lxml` loader: entity/network blocking, `sourceline` plus per-element path index, xacro expansion behind the optional extra with a documented degraded expander that marks expansion-dependent rules `skipped` (never `pass`)",
+          "desc": "Hardened `lxml` loader: entity/network blocking, `sourceline` plus per-element path index, xacro expansion behind the optional extra with a documented degraded expander that marks expansion-dependent rules `skipped` (never `pass`); also commits the minimal clean fixture `tests/fixtures/clean/minimal.urdf` that every later milestone gate runs against",
           "status": "pending",
           "human_gated": false,
           "depends_on": [
@@ -131,7 +131,7 @@
       "tasks": [
         {
           "id": "M3-T1",
-          "desc": "Inertial validation: mass and inertia presence with per-link aggregation across fixed-joint chains (so a 0 kg parent carrying a moving subtree is reported once), plus eigenvalue-based positive-definiteness and triangle-inequality checks that report the principal moments and the threshold violated",
+          "desc": "Inertial validation: mass and inertia presence with per-link aggregation across fixed-joint chains (so a 0 kg parent carrying a moving subtree is reported once), plus eigenvalue-based positive-definiteness and triangle-inequality checks that report the principal moments and the threshold violated, plus the `tests/fixtures/defects/inertia-bad.urdf` fixture the milestone gate runs",
           "status": "pending",
           "human_gated": false,
           "depends_on": [
