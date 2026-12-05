@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "project": "urdfguard",
+  "prd": "PRD.md",
+  "build_plan": "BUILD_PLAN.md",
+  "created": "2026-12-04",
+  "complete": false,
+  "current_task": null,
+  "blocked_on": null,
+  "milestones": [
+    {
+      "milestone": "M1 — Parser, model, resolver and CLI foundation",
+      "tasks": [
+        {
+          "id": "M1-T1",
+          "desc": "Scaffold the package: `pyproject.toml` with the runtime deps and `[xacro]`/`[dev]` extras, Typer CLI (`check`, `fix`, `rules`, `compat`), the exit-code map (0 pass / 1 warning / 2 error / 3 input / 4 fix refused) and a smoke test that `--help` exits 0",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [],
+          "commit": null,
+          "est": "0.5 d"
+        },
+        {
+          "id": "M1-T2",
+          "desc": "Hardened `lxml` loader: entity/network blocking, `sourceline` plus per-element path index, xacro expansion behind the optional extra with a documented degraded expander that marks expansion-dependent rules `skipped` (never `pass`)",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M1-T1"
+          ],
+          "commit": null,
+          "est": "1.5 d"
+        },
+        {
+          "id": "M1-T3",
+          "desc": "Typed model (`Robot`, `Link`, `Joint`, `Inertial`, `Geometry`, `Origin`) retaining `Ref`/`Loc` provenance for every attribute, so a finding can point at an attribute rather than a file",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M1-T2"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M1-T4",
+          "desc": "`Issue`/`Report` models with fixed `(severity, file, line, column, rule_code, key)` ordering, severity rollup, and the deterministic text and versioned JSON writers",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M1-T3"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M1-T5",
+          "desc": "`package://` and `$(find)`/`$(arg)`/`$(env)`/`$(optenv)` resolver with repeatable `--package-path`, `--search-root` discovery of `package.xml`, and an unresolved-package error that prints the exact flag to add",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M1-T2"
+          ],
+          "commit": null,
+          "est": "1 d"
+        }
+      ]
+    },
+    {
+      "milestone": "M2 — Structural and kinematic rules",
+      "tasks": [
+        {
+          "id": "M2-T1",
+          "desc": "Structural rules: duplicate link/joint names (case-insensitive), missing or ill-typed attributes, unknown joint types, illegal name characters, non-finite numerics, `parent == child`",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M1-T4"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M2-T2",
+          "desc": "Kinematic tree with `networkx`: single root, cycles, disconnected components, every finding carrying its line and XML path",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M2-T1"
+          ],
+          "commit": null,
+          "est": "0.75 d"
+        },
+        {
+          "id": "M2-T3",
+          "desc": "Joint-type and limit rules for revolute/continuous/prismatic/floating/planar (`lower >= upper`, non-positive `effort`/`velocity`, limits on joints that ignore them) plus axis validation: zero-length, non-unit, normalization diagnosis",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M2-T1"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M2-T4",
+          "desc": "Mimic-joint validity (missing target, cycle, zero multiplier) and fixed-joint lumping analysis flagging each movable subtree behind a fixed joint with `preserveFixedJoint` guidance",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M2-T3"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M2-T5",
+          "desc": "Frame rules (rotation orthonormality, `det = +1`, out-of-scale origins) and the generated `rules list` output",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M2-T2"
+          ],
+          "commit": null,
+          "est": "0.75 d"
+        }
+      ]
+    },
+    {
+      "milestone": "M3 — Inertial and geometric plausibility",
+      "tasks": [
+        {
+          "id": "M3-T1",
+          "desc": "Inertial validation: mass and inertia presence with per-link aggregation across fixed-joint chains (so a 0 kg parent carrying a moving subtree is reported once), plus eigenvalue-based positive-definiteness and triangle-inequality checks that report the principal moments and the threshold violated",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M2-T4"
+          ],
+          "commit": null,
+          "est": "1.5 d"
+        },
+        {
+          "id": "M3-T2",
+          "desc": "Radius-of-gyration and centre-of-mass containment checks against the link's collision extent, with the tolerance stated in the message",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M3-T1"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M3-T3",
+          "desc": "Lazy mesh loader with an on-disk cache keyed by `(abs_path, mtime, size, scale)` and bbox/volume/convexity/watertightness probes",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M1-T5"
+          ],
+          "commit": null,
+          "est": "1.25 d"
+        },
+        {
+          "id": "M3-T4",
+          "desc": "Mesh existence, scale validity, visual/collision size agreement, STL unit-scale inference (implied 0.001/0.01 scale as a `--fix` candidate only) and the `--no-mesh` degradation path",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M3-T3"
+          ],
+          "commit": null,
+          "est": "1.25 d"
+        }
+      ]
+    },
+    {
+      "milestone": "M4 — Reports, baseline, fix and CI contract",
+      "tasks": [
+        {
+          "id": "M4-T1",
+          "desc": "JUnit XML, SARIF 2.1.0 and GitHub-annotation writers from the one `Report` model, plus `--fail-on error\\",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [],
+          "commit": null,
+          "est": "none` and `--quiet` severity semantics"
+        },
+        {
+          "id": "M4-T2",
+          "desc": "Baseline fingerprints `sha256(rule_code + object path + attribute)` (never line numbers) with new/known/fixed accounting and `--write-baseline`",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M4-T1"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M4-T3",
+          "desc": "Conservative `--fix`: an attribute-value edit list, `<name>.fixed.urdf` output, unified-diff print, `--fix-report json`, and refusal (exit 4) when any edit is not a pure value change",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M4-T2"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M4-T4",
+          "desc": "Consumer compatibility matrix for Gazebo Classic/new Gazebo, MuJoCo, Isaac Sim and RViz/KDL as a text table and a structured JSON section that never changes the exit code",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M4-T1"
+          ],
+          "commit": null,
+          "est": "1 d"
+        }
+      ]
+    },
+    {
+      "milestone": "M5 — Fixtures, golden reports, docs and release",
+      "tasks": [
+        {
+          "id": "M5-T1",
+          "desc": "Synthetic fixture corpus covering every shipped rule with a clean counterpart per defect file, including programmatically generated STLs (no binary blobs fetched at test time)",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M3-T4"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M5-T2",
+          "desc": "Golden expected reports per fixture plus a comparison harness wired into pytest, with a documented `make goldens` regeneration step",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M5-T1",
+            "M4-T4"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "M5-T3",
+          "desc": "Negative-input suite (truncated XML, non-URDF, XXE probe, 100 MB file), exit-code assertions for every documented path, and the 2,000-joint performance check",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M5-T2"
+          ],
+          "commit": null,
+          "est": "0.75 d"
+        },
+        {
+          "id": "M5-T4",
+          "desc": "Rule reference with the physical consequence per code, heuristic-limitation and baseline/fix docs, wheel build, Dockerfile, README with CI examples, and the `v0.1.0` tag; record the H1 corpus expansion as post-MVP",
+          "status": "pending",
+          "human_gated": false,
+          "depends_on": [
+            "M5-T3"
+          ],
+          "commit": null,
+          "est": "1 d"
+        },
+        {
+          "id": "H1",
+          "desc": "Pin upstream public robot descriptions (Franka Panda, UR5/UR10, TurtleBot 3, Husky) with licence attribution and a hash-verified fetch script",
+          "status": "pending",
+          "human_gated": true,
+          "depends_on": [],
+          "commit": null,
+          "est": null
+        }
+      ]
+    }
+  ],
+  "review_log": []
+}
