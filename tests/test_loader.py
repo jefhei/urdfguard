@@ -1,6 +1,9 @@
 """Tests for hardened XML loading, provenance, and xacro degradation."""
 
+import sys
 from pathlib import Path
+from types import ModuleType
+from xml.dom import minidom
 
 import pytest
 from lxml import etree
@@ -114,6 +117,27 @@ def test_xacro_namespace_is_detected_without_xacro_extension(
 
     assert document.xacro_detected
     assert document.expansion_status is ExpansionStatus.DEGRADED
+
+
+def test_optional_xacro_processor_receives_dom_and_marks_full_expansion(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    processor = ModuleType("xacro")
+
+    def process_doc(document: minidom.Document) -> None:
+        assert document.documentElement.tagName == "robot"
+        document.documentElement.setAttribute("expanded", "yes")
+
+    processor.process_doc = process_doc  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "xacro", processor)
+    source = tmp_path / "robot.xacro"
+    source.write_text('<robot name="sample"/>', encoding="utf-8")
+
+    document = load_urdf(source)
+
+    assert document.expansion_status is ExpansionStatus.FULL
+    assert document.tree.getroot().get("expanded") == "yes"
+    assert document.rule_readiness(expansion_dependent=True) is RuleReadiness.READY
 
 
 def test_unknown_xacro_construct_stays_degraded_and_unexpanded(

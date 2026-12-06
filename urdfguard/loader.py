@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import copy
 import re
 from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
+from xml.dom import minidom
 
 from lxml import etree
 
@@ -142,12 +142,25 @@ def _try_full_xacro(
     except ImportError:
         return None, None
 
-    candidate = copy.deepcopy(tree)
+    serialized_source = etree.tostring(tree, encoding="utf-8")
+    candidate = minidom.parseString(serialized_source)
     try:
-        xacro.process_doc(candidate)
+        processed = xacro.process_doc(candidate)
+        if processed is not None:
+            candidate = processed
+        expanded_parser = etree.XMLParser(
+            resolve_entities=False,
+            no_network=True,
+            load_dtd=False,
+            recover=False,
+            huge_tree=False,
+            remove_comments=False,
+            collect_ids=False,
+        )
+        expanded_root = etree.fromstring(candidate.toxml(encoding="utf-8"), expanded_parser)
     except Exception as exc:  # xacro exposes several processor-specific exception types.
         return None, f"full xacro expansion unavailable ({type(exc).__name__}); using degraded mode"
-    return candidate, None
+    return etree.ElementTree(expanded_root), None
 
 
 def _expand_builtin_subset(
