@@ -23,12 +23,12 @@
         {
           "id": "M1-T2",
           "desc": "Hardened `lxml` loader: entity/network blocking, `sourceline` plus per-element path index, xacro expansion behind the optional extra with a documented degraded expander that marks expansion-dependent rules `skipped` (never `pass`); also commits the minimal clean fixture `tests/fixtures/clean/minimal.urdf` that every later milestone gate runs against",
-          "status": "pending",
+          "status": "done",
           "human_gated": false,
           "depends_on": [
             "M1-T1"
           ],
-          "commit": null,
+          "commit": "e5907b0",
           "est": "1.5 d"
         },
         {
