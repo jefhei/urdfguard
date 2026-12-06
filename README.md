@@ -22,6 +22,15 @@ expected-versus-actual value, and a one-line statement of the physical consequen
 
 No ROS installation, no GUI, no network. Python 3.12+.
 
+### Xacro loading
+
+Install the optional `xacro` extra for full in-process xacro expansion. Without it,
+`urdfguard` uses a deliberately limited built-in expander for literal `xacro:property`
+and `xacro:arg` declarations and simple substitutions; unsupported constructs remain
+unexpanded. Such input is marked **degraded**, and every expansion-dependent rule must
+report `skipped` rather than `pass`. XML loading disables external entity resolution,
+DTD loading, and network access, and rejects documents containing a DOCTYPE.
+
 ## Status
 
 Early build. The installable package and CLI scaffold are in place; validation commands remain under
