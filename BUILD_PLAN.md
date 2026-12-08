@@ -42,7 +42,7 @@ release presentation are judgement calls. They are listed per milestone, never i
 |---|---|---|---|
 | [x] M1-T1 | Scaffold the package: `pyproject.toml` with the runtime deps and `[xacro]`/`[dev]` extras (dev = pytest, ruff, mypy, build), Typer CLI (`check`, `fix`, `rules`, `compat`), the exit-code map (0 pass / 1 warning / 2 error / 3 input / 4 fix refused) and a smoke test that `--help` exits 0 | - | 0.5 d |
 | [x] M1-T2 | Hardened `lxml` loader: entity/network blocking, `sourceline` plus per-element path index, xacro expansion behind the optional extra with a documented degraded expander that marks expansion-dependent rules `skipped` (never `pass`); also commits the minimal clean fixture `tests/fixtures/clean/minimal.urdf` that every later milestone gate runs against | M1-T1 | 1.5 d |
-| [ ] M1-T3 | Typed model (`Robot`, `Link`, `Joint`, `Inertial`, `Geometry`, `Origin`) retaining `Ref`/`Loc` provenance for every attribute, so a finding can point at an attribute rather than a file | M1-T2 | 1 d |
+| [x] M1-T3 | Typed model (`Robot`, `Link`, `Joint`, `Inertial`, `Geometry`, `Origin`) retaining `Ref`/`Loc` provenance for every attribute, so a finding can point at an attribute rather than a file | M1-T2 | 1 d |
 | [ ] M1-T4 | `Issue`/`Report` models with fixed `(severity, file, line, column, rule_code, key)` ordering, severity rollup, and the deterministic text and versioned JSON writers | M1-T3 | 1 d |
 | [ ] M1-T5 | `package://` and `$(find)`/`$(arg)`/`$(env)`/`$(optenv)` resolver with repeatable `--package-path`, `--search-root` discovery of `package.xml`, and an unresolved-package error that prints the exact flag to add | M1-T2 | 1 d |
 
