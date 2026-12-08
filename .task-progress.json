@@ -34,12 +34,12 @@
         {
           "id": "M1-T3",
           "desc": "Typed model (`Robot`, `Link`, `Joint`, `Inertial`, `Geometry`, `Origin`) retaining `Ref`/`Loc` provenance for every attribute, so a finding can point at an attribute rather than a file",
-          "status": "pending",
+          "status": "done",
           "human_gated": false,
           "depends_on": [
             "M1-T2"
           ],
-          "commit": null,
+          "commit": "5ce0be5",
           "est": "1 d"
         },
         {
