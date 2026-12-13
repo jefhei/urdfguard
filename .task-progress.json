@@ -45,12 +45,12 @@
         {
           "id": "M1-T4",
           "desc": "`Issue`/`Report` models with fixed `(severity, file, line, column, rule_code, key)` ordering, severity rollup, and the deterministic text and versioned JSON writers",
-          "status": "pending",
+          "status": "done",
           "human_gated": false,
           "depends_on": [
             "M1-T3"
           ],
-          "commit": null,
+          "commit": "4d10381",
           "est": "1 d"
         },
         {
