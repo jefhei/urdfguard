@@ -56,12 +56,12 @@
         {
           "id": "M1-T5",
           "desc": "`package://` and `$(find)`/`$(arg)`/`$(env)`/`$(optenv)` resolver with repeatable `--package-path`, `--search-root` discovery of `package.xml`, and an unresolved-package error that prints the exact flag to add",
-          "status": "pending",
+          "status": "done",
           "human_gated": false,
           "depends_on": [
             "M1-T2"
           ],
-          "commit": null,
+          "commit": "e77e859",
           "est": "1 d"
         }
       ]
